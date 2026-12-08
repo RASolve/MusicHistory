@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>음악사 감상시험 블라인드 퀴즈 & 표기 채점기</title>
+  <title>음악사 감상시험 블라인드 퀴즈 & 랜덤공부</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -17,6 +17,9 @@
       --primary: #1e3a8a;
       --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #f0fdfa;
       --success: #059669;
       --success-bg: #ecfdf5;
       --success-border: #a7f3d0;
@@ -78,19 +81,26 @@
       padding: 6px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .tab-btn {
       flex: 1;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border: none;
       border-radius: 8px;
       background: transparent;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
       transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: var(--surface-alt);
+      color: var(--text);
     }
 
     .tab-btn.active {
@@ -115,12 +125,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .upload-box {
       border: 2px dashed var(--border-strong);
       border-radius: 10px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       background: var(--surface-alt);
       transition: all 0.15s ease;
@@ -133,7 +144,7 @@
     }
 
     .upload-box p {
-      margin: 6px 0;
+      margin: 5px 0;
       font-size: 0.92rem;
       color: var(--text-muted);
     }
@@ -167,6 +178,15 @@
       background: var(--primary-hover);
     }
 
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
@@ -188,8 +208,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
@@ -407,6 +427,7 @@
       font-weight: 700;
       cursor: pointer;
       font-size: 0.94rem;
+      font-family: inherit;
     }
 
     .btn-play:hover:not(:disabled) {
@@ -427,6 +448,16 @@
       font-weight: 600;
       cursor: pointer;
       font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .btn-stop:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .btn-stop:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .time-readout {
@@ -484,6 +515,10 @@
       text-align: right;
     }
 
+    .inline-dur-input:disabled {
+      opacity: 0.5;
+    }
+
     .inline-preset-btn {
       padding: 3px 8px;
       border-radius: 5px;
@@ -504,6 +539,124 @@
       background: #3b82f6;
       border-color: #3b82f6;
       color: #ffffff;
+    }
+
+    /* Random Study Tab Specifics */
+    .random-action-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-random-hero {
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-random-hero:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-random-hero:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-reveal-hero {
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+      transition: transform 0.08s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-reveal-hero:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-reveal-hero:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .random-answer-card {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .random-answer-card.masked {
+      border: 2px dashed var(--border-strong);
+      background: var(--surface-alt);
+      text-align: center;
+      padding: 26px 20px;
+      color: var(--text-muted);
+    }
+
+    .random-answer-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 10px;
+      word-break: keep-all;
+    }
+
+    .random-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .random-options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .random-options-bar select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .shortcut-hint {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-top: 12px;
+      text-align: right;
     }
 
     .answer-section label {
@@ -747,7 +900,8 @@
     }
 
     @media (max-width: 600px) {
-      .mapping-row {
+      .mapping-row,
+      .random-action-grid {
         grid-template-columns: 1fr;
       }
       header {
@@ -759,52 +913,140 @@
 <body>
   <div class="container">
     <header>
-      <h1>음악사 감상시험 블라인드 퀴즈</h1>
-      <p>로컬 MP3 파일 17곡을 불러와 원하는 재생 시간(초) 설정으로 청음 테스트 및 표기 정밀 채점을 진행합니다.</p>
+      <h1>음악사 감상시험 블라인드 퀴즈 & 랜덤공부</h1>
+      <p>로컬 MP3 파일 17곡을 불러와 랜덤공부, 15초 블라인드 모의고사, 표기 정밀 채점을 한 번에 진행합니다.</p>
     </header>
 
+    <!-- SHARED FILE LOADER CARD -->
+    <div class="card">
+      <div class="card-title">
+        <span>MP3 음원 불러오기 (모든 메뉴 공통 적용)</span>
+        <span id="load-badge" class="badge badge-neutral">로드됨: 0 / 17곡</span>
+      </div>
+
+      <div class="upload-box" id="drop-zone">
+        <p><strong>여기를 클릭하거나 17개의 MP3 파일을 드래그해서 넣으세요</strong></p>
+        <p>파일명 앞 번호(01~17) 또는 곡명 키워드를 인식해 17곡 정답과 자동으로 연결합니다.</p>
+        <input type="file" id="file-input" multiple accept="audio/*" class="hidden" />
+      </div>
+
+      <div class="status-bar">
+        <div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-mapping-btn">파일-정답 매칭 확인/수정</button>
+        </div>
+        <span style="font-size: 0.82rem; color: var(--text-subtle);">※ 스포일러 방지를 위해 매칭 목록은 기본으로 닫혀 있습니다.</span>
+      </div>
+
+      <div class="mapping-panel" id="mapping-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:0.9rem;">업로드된 파일 ↔ 지정 곡 번호 매핑</strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="save-mapping-btn">현재 매핑 브라우저에 기억하기</button>
+        </div>
+        <div class="mapping-grid" id="mapping-grid">
+          <div style="font-size:0.85rem; color:var(--text-subtle); padding:8px;">먼저 MP3 파일을 선택해 주세요.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP NAVIGATION MENU -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="quiz-tab">실전 감상 퀴즈</button>
+      <button class="tab-btn active" data-tab="random-tab">랜덤공부</button>
+      <button class="tab-btn" data-tab="quiz-tab">실전 감상 퀴즈</button>
       <button class="tab-btn" data-tab="study-tab">17곡 청음 노트 & 미리듣기</button>
     </div>
 
-    <!-- TAB 1: QUIZ -->
-    <div id="quiz-tab">
-      <!-- File Loader Card -->
+    <!-- TAB: RANDOM STUDY (<랜덤공부>) -->
+    <div id="random-tab">
       <div class="card">
         <div class="card-title">
-          <span>1. MP3 음원 불러오기</span>
-          <span id="load-badge" class="badge badge-neutral">로드됨: 0 / 17곡</span>
+          <span>랜덤공부 (원클릭 무작위 재생 & 정답 확인)</span>
+          <span class="badge badge-neutral" id="rnd-counter-badge">누적 재생: 0곡</span>
         </div>
 
-        <div class="upload-box" id="drop-zone">
-          <p><strong>여기를 클릭하거나 17개의 MP3 파일을 드래그해서 넣으세요</strong></p>
-          <p>파일명 앞 번호(01~17) 또는 곡명 키워드를 인식해 17곡 정답과 자동으로 연결합니다.</p>
-          <input type="file" id="file-input" multiple accept="audio/*" class="hidden" />
+        <div class="random-options-bar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="rnd-group-select" style="font-weight:700; color:var(--text-muted);">출제 범위:</label>
+            <select id="rnd-group-select">
+              <option value="ALL">전체 17곡</option>
+              <option value="독주 피아노 시작">독주 피아노 시작 (5곡)</option>
+              <option value="독주 악기 시작">독주 악기 시작 (3곡)</option>
+              <option value="오케스트라 / 실내악 시작">오케스트라 / 실내악 시작 (7곡)</option>
+              <option value="오페라 도입부">오페라 도입부 (2곡)</option>
+            </select>
+          </div>
+          <label class="checkbox-row" style="margin-top:0;">
+            <input type="checkbox" id="rnd-no-repeat-chk" checked />
+            <span>1바퀴 돌 때까지 중복 없이 출제</span>
+          </label>
         </div>
 
-        <div class="status-bar">
-          <div>
-            <button type="button" class="btn btn-secondary btn-sm" id="toggle-mapping-btn">파일-정답 매칭 확인/수정</button>
-          </div>
-          <span style="font-size: 0.82rem; color: var(--text-subtle);">※ 시험 중 스포일러 방지를 위해 매칭 목록은 기본으로 닫혀 있습니다.</span>
+        <!-- Primary Action Buttons -->
+        <div class="random-action-grid">
+          <button type="button" class="btn-random-hero" id="rnd-next-btn">
+            ▶ 랜덤 노래 재생하기
+          </button>
+          <button type="button" class="btn-reveal-hero" id="rnd-reveal-btn" disabled>
+            정답 알려주기
+          </button>
         </div>
 
-        <div class="mapping-panel" id="mapping-panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong style="font-size:0.9rem;">업로드된 파일 ↔ 지정 곡 번호 매핑</strong>
-            <button type="button" class="btn btn-secondary btn-sm" id="save-mapping-btn">현재 매핑 브라우저에 기억하기</button>
+        <!-- Audio Player Box -->
+        <div class="player-box">
+          <div class="player-top">
+            <div class="player-buttons">
+              <button type="button" class="btn-play" id="rnd-replay-btn" disabled>↺ 현재 곡 다시 듣기 (15초)</button>
+              <button type="button" class="btn-stop" id="rnd-stop-btn" disabled>■ 정지</button>
+            </div>
+            <div class="time-readout">
+              <span id="rnd-time-display">00.0s / 15.0s</span>
+            </div>
           </div>
-          <div class="mapping-grid" id="mapping-grid">
-            <div style="font-size:0.85rem; color:var(--text-subtle); padding:8px;">먼저 MP3 파일을 선택해 주세요.</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="rnd-progress-fill"></div>
           </div>
+          <div class="player-bottom-bar">
+            <span>재생 길이 설정:</span>
+            <div class="inline-dur-controls" id="rnd-preset-row">
+              <input type="number" id="rnd-duration-input" class="inline-dur-input" min="0.5" max="3600" step="0.5" value="15" />
+              <span>초</span>
+              <button type="button" class="inline-preset-btn" data-sec="5">5s</button>
+              <button type="button" class="inline-preset-btn" data-sec="10">10s</button>
+              <button type="button" class="inline-preset-btn active" data-sec="15">15s</button>
+              <button type="button" class="inline-preset-btn" data-sec="30">30s</button>
+              <button type="button" class="inline-preset-btn" data-sec="full">전체</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Answer Reveal Box -->
+        <div class="random-answer-card masked" id="rnd-answer-card">
+          <div id="rnd-answer-placeholder">
+            <strong>‘랜덤 노래 재생하기’</strong> 버튼을 눌러 음악을 먼저 들어보세요.<br/>
+            곡명을 떠올린 뒤 <strong>‘정답 알려주기’</strong> 버튼을 누르면 공식 표기와 청음 단서가 표시됩니다.
+          </div>
+          <div id="rnd-answer-content" class="hidden">
+            <div class="random-meta-row">
+              <span class="study-group-tag" id="rnd-ans-group"></span>
+              <button type="button" class="btn btn-secondary btn-sm" id="rnd-copy-btn">표기 양식 복사</button>
+            </div>
+            <div class="random-answer-title" id="rnd-ans-exact"></div>
+            <div class="cue-note" id="rnd-ans-cue" style="color:#0f172a;"></div>
+            <div class="study-format" id="rnd-ans-format" style="margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div class="shortcut-hint">
+          단축키: <strong>[Space]</strong> 다음 랜덤 곡 재생 · <strong>[Enter]</strong> 정답 알려주기 · <strong>[R]</strong> 현재 곡 다시 듣기
         </div>
       </div>
+    </div>
 
+    <!-- TAB: QUIZ -->
+    <div id="quiz-tab" class="hidden">
       <!-- Quiz Settings Card -->
       <div class="card" id="setup-card">
         <div class="card-title">
-          <span>2. 시험 설정</span>
+          <span>시험 설정</span>
         </div>
 
         <div class="controls-grid">
@@ -984,7 +1226,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: STUDY GUIDE -->
+    <!-- TAB: STUDY GUIDE -->
     <div id="study-tab" class="hidden">
       <div class="card">
         <div class="card-title">
@@ -1144,17 +1386,27 @@
       }
     ];
 
-    // State
+    // Global State
     let loadedFiles = []; // { file, url, songId (1..17 or null) }
+    let activeTabId = "random-tab";
+    let stopTimer = null;
+    let playbackContext = null; // 'quiz' | 'random' | 'study'
+
+    // Quiz State
     let quizQueue = [];
     let currentIdx = 0;
     let totalScore = 0;
-    let history = []; // { songId, userAnswer, status: 'exact'|'partial'|'wrong', points }
+    let history = [];
     let playCountForCurrent = 0;
     let answeredCurrent = false;
-    let stopTimer = null;
 
-    // Duration Configuration State (null = full track, number = seconds)
+    // Random Study State
+    let rndCurrentItem = null; // { file, url, songId }
+    let rndAnswerRevealed = false;
+    let rndPlayTotalCount = 0;
+    let rndUsedIdsInCycle = new Set();
+
+    // Shared Duration State (null = full track, number = seconds)
     let clipDurationSec = 15;
 
     // DOM refs
@@ -1164,40 +1416,52 @@
     const loadBadge = document.getElementById("load-badge");
     const mappingPanel = document.getElementById("mapping-panel");
     const mappingGrid = document.getElementById("mapping-grid");
+
     const setupDurationInput = document.getElementById("clip-duration-input");
     const inlineDurationInput = document.getElementById("inline-duration-input");
+    const rndDurationInput = document.getElementById("rnd-duration-input");
 
     function formatDurationLabel(sec) {
       if (sec === null) return "전체";
       return Number.isInteger(sec) ? `${sec}초` : `${sec.toFixed(1)}초`;
     }
 
+    function getEffectiveMaxDuration() {
+      const fileDur = audioPlayer.duration && isFinite(audioPlayer.duration) ? audioPlayer.duration : null;
+      if (clipDurationSec === null) {
+        return fileDur !== null ? fileDur : 0;
+      }
+      return fileDur !== null ? Math.min(clipDurationSec, fileDur) : clipDurationSec;
+    }
+
     function syncDurationUI() {
       const isFull = clipDurationSec === null;
       setupDurationInput.disabled = isFull;
       inlineDurationInput.disabled = isFull;
+      rndDurationInput.disabled = isFull;
 
       if (!isFull) {
         setupDurationInput.value = clipDurationSec;
         inlineDurationInput.value = clipDurationSec;
+        rndDurationInput.value = clipDurationSec;
       }
 
-      // Highlight matching presets in both setup and inline bars
-      document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
+      document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn, #rnd-preset-row .inline-preset-btn").forEach(btn => {
         const val = btn.dataset.sec;
         const isMatch = (isFull && val === "full") || (!isFull && parseFloat(val) === clipDurationSec);
         btn.classList.toggle("active", isMatch);
       });
 
-      // Update Play Button & Time Display
       const label = formatDurationLabel(clipDurationSec);
       document.getElementById("play-btn").textContent = `▶ 처음부터 듣기 (${label})`;
+      document.getElementById("rnd-replay-btn").textContent = `↺ 현재 곡 다시 듣기 (${label})`;
 
       const effectiveMax = getEffectiveMaxDuration();
       const cur = audioPlayer.currentTime || 0;
-      document.getElementById("time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
+      const timeStr = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
+      document.getElementById("time-display").textContent = timeStr;
+      document.getElementById("rnd-time-display").textContent = timeStr;
 
-      // Update study guide buttons if rendered
       document.querySelectorAll(".preview-btn:not(:disabled)").forEach(btn => {
         btn.textContent = `▶ ${label} 듣기`;
       });
@@ -1215,42 +1479,17 @@
       syncDurationUI();
     }
 
-    function getEffectiveMaxDuration() {
-      const fileDur = audioPlayer.duration && isFinite(audioPlayer.duration) ? audioPlayer.duration : null;
-      if (clipDurationSec === null) {
-        return fileDur !== null ? fileDur : 0;
-      }
-      return fileDur !== null ? Math.min(clipDurationSec, fileDur) : clipDurationSec;
-    }
-
-    setupDurationInput.addEventListener("input", () => {
-      const v = parseFloat(setupDurationInput.value);
-      if (!isNaN(v) && v > 0) {
-        clipDurationSec = Math.min(3600, Math.max(0.5, v));
-        inlineDurationInput.value = clipDurationSec;
-        document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
-          btn.classList.toggle("active", parseFloat(btn.dataset.sec) === clipDurationSec);
-        });
-        document.getElementById("play-btn").textContent = `▶ 처음부터 듣기 (${formatDurationLabel(clipDurationSec)})`;
-      }
+    [setupDurationInput, inlineDurationInput, rndDurationInput].forEach(inp => {
+      inp.addEventListener("input", () => {
+        const v = parseFloat(inp.value);
+        if (!isNaN(v) && v > 0) {
+          clipDurationSec = Math.min(3600, Math.max(0.5, v));
+          syncDurationUI();
+        }
+      });
     });
 
-    inlineDurationInput.addEventListener("input", () => {
-      const v = parseFloat(inlineDurationInput.value);
-      if (!isNaN(v) && v > 0) {
-        clipDurationSec = Math.min(3600, Math.max(0.5, v));
-        setupDurationInput.value = clipDurationSec;
-        document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
-          btn.classList.toggle("active", parseFloat(btn.dataset.sec) === clipDurationSec);
-        });
-        document.getElementById("play-btn").textContent = `▶ 처음부터 듣기 (${formatDurationLabel(clipDurationSec)})`;
-        const effectiveMax = getEffectiveMaxDuration();
-        const cur = audioPlayer.currentTime || 0;
-        document.getElementById("time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
-      }
-    });
-
-    document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
+    document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn, #rnd-preset-row .inline-preset-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         setClipDuration(btn.dataset.sec);
       });
@@ -1259,18 +1498,25 @@
     audioPlayer.addEventListener("loadedmetadata", () => {
       const effectiveMax = getEffectiveMaxDuration();
       const cur = audioPlayer.currentTime || 0;
-      document.getElementById("time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
+      const timeStr = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
+      if (playbackContext === "quiz") {
+        document.getElementById("time-display").textContent = timeStr;
+      } else if (playbackContext === "random") {
+        document.getElementById("rnd-time-display").textContent = timeStr;
+      }
     });
 
-    // Tab switching
+    // Tab Switching
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        stopClip();
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const target = btn.dataset.tab;
-        document.getElementById("quiz-tab").classList.toggle("hidden", target !== "quiz-tab");
-        document.getElementById("study-tab").classList.toggle("hidden", target !== "study-tab");
-        if (target === "study-tab") renderStudyGuide();
+        activeTabId = btn.dataset.tab;
+        document.getElementById("random-tab").classList.toggle("hidden", activeTabId !== "random-tab");
+        document.getElementById("quiz-tab").classList.toggle("hidden", activeTabId !== "quiz-tab");
+        document.getElementById("study-tab").classList.toggle("hidden", activeTabId !== "study-tab");
+        if (activeTabId === "study-tab") renderStudyGuide();
       });
     });
 
@@ -1297,8 +1543,6 @@
       }
 
       const lower = filename.toLowerCase();
-
-      // 1. Check leading number 01..17 or (1)..(17)
       const numMatch = lower.match(/^\s*[\(\[\{]?\s*0?(\d{1,2})\s*[\)\]\}\.\-_]/);
       if (numMatch) {
         const num = parseInt(numMatch[1], 10);
@@ -1307,7 +1551,6 @@
         }
       }
 
-      // 2. Keyword scoring
       let bestId = null;
       let bestScore = 0;
       for (const song of SONGS) {
@@ -1327,8 +1570,10 @@
     }
 
     function handleFiles(fileList) {
+      stopClip();
       loadedFiles.forEach(item => URL.revokeObjectURL(item.url));
       loadedFiles = [];
+      rndUsedIdsInCycle.clear();
 
       const files = Array.from(fileList).sort((a, b) => a.name.localeCompare(b.name, "ko"));
       const usedIds = new Set();
@@ -1350,6 +1595,7 @@
       loadedFiles = temp;
       updateLoadStatus();
       renderMappingGrid();
+      if (activeTabId === "study-tab") renderStudyGuide();
 
       const matchedCount = loadedFiles.filter(f => f.songId !== null).length;
       if (matchedCount < loadedFiles.length) {
@@ -1411,6 +1657,7 @@
         select.addEventListener("change", () => {
           loadedFiles[idx].songId = select.value ? parseInt(select.value, 10) : null;
           updateLoadStatus();
+          if (activeTabId === "study-tab") renderStudyGuide();
         });
 
         row.appendChild(nameDiv);
@@ -1419,7 +1666,149 @@
       });
     }
 
-    // Flexible Audio Playback Engine (0:00 ~ clipDurationSec or full track)
+    function stopClip() {
+      clearInterval(stopTimer);
+      audioPlayer.pause();
+    }
+
+    // ==========================================
+    // RANDOM STUDY (<랜덤공부>) LOGIC
+    // ==========================================
+    function getFilteredRandomPool() {
+      const validItems = loadedFiles.filter(f => f.songId !== null);
+      const selectedGroup = document.getElementById("rnd-group-select").value;
+      if (selectedGroup === "ALL") return validItems;
+      return validItems.filter(item => {
+        const song = SONGS.find(s => s.id === item.songId);
+        return song && song.group === selectedGroup;
+      });
+    }
+
+    document.getElementById("rnd-group-select").addEventListener("change", () => {
+      rndUsedIdsInCycle.clear();
+    });
+
+    function playRandomCurrentItem() {
+      if (!rndCurrentItem) return;
+      playbackContext = "random";
+      clearInterval(stopTimer);
+      audioPlayer.pause();
+      audioPlayer.src = rndCurrentItem.url;
+      audioPlayer.currentTime = 0;
+
+      document.getElementById("rnd-progress-fill").style.width = "0%";
+      const initMax = clipDurationSec !== null ? clipDurationSec : 0;
+      document.getElementById("rnd-time-display").textContent = `00.0s / ${initMax.toFixed(1)}s`;
+
+      audioPlayer.play().catch(err => console.error(err));
+
+      stopTimer = setInterval(() => {
+        const cur = audioPlayer.currentTime;
+        const maxDur = getEffectiveMaxDuration();
+        const pct = maxDur > 0 ? Math.min(100, (cur / maxDur) * 100) : 0;
+        document.getElementById("rnd-progress-fill").style.width = pct + "%";
+        document.getElementById("rnd-time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${maxDur.toFixed(1)}s`;
+
+        if ((clipDurationSec !== null && cur >= clipDurationSec) || audioPlayer.ended) {
+          stopClip();
+          document.getElementById("rnd-progress-fill").style.width = "100%";
+        }
+      }, 50);
+    }
+
+    function triggerNextRandomSong() {
+      const pool = getFilteredRandomPool();
+      if (pool.length === 0) {
+        const totalLoaded = loadedFiles.filter(f => f.songId !== null).length;
+        if (totalLoaded === 0) {
+          alert("먼저 상단에서 MP3 파일을 불러와 주세요.");
+        } else {
+          alert("선택한 분류에 해당하는 로드된 MP3 파일이 없습니다.");
+        }
+        return;
+      }
+
+      const noRepeat = document.getElementById("rnd-no-repeat-chk").checked;
+      let candidates = pool;
+
+      if (noRepeat) {
+        const unseen = pool.filter(item => !rndUsedIdsInCycle.has(item.songId));
+        if (unseen.length === 0) {
+          rndUsedIdsInCycle.clear();
+          // Avoid immediate repeat across cycle boundary if pool has >= 2 songs
+          candidates = pool.length > 1 && rndCurrentItem
+            ? pool.filter(item => item.songId !== rndCurrentItem.songId)
+            : pool;
+        } else {
+          candidates = unseen;
+        }
+      } else if (pool.length > 1 && rndCurrentItem) {
+        candidates = pool.filter(item => item.songId !== rndCurrentItem.songId);
+      }
+
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      rndCurrentItem = picked;
+      rndUsedIdsInCycle.add(picked.songId);
+      rndAnswerRevealed = false;
+      rndPlayTotalCount++;
+
+      // Update UI to masked state
+      document.getElementById("rnd-counter-badge").textContent = `누적 재생: ${rndPlayTotalCount}곡`;
+      document.getElementById("rnd-reveal-btn").disabled = false;
+      document.getElementById("rnd-reveal-btn").textContent = "정답 알려주기";
+      document.getElementById("rnd-replay-btn").disabled = false;
+      document.getElementById("rnd-stop-btn").disabled = false;
+
+      const ansCard = document.getElementById("rnd-answer-card");
+      ansCard.classList.add("masked");
+      document.getElementById("rnd-answer-placeholder").classList.remove("hidden");
+      document.getElementById("rnd-answer-placeholder").innerHTML = `
+        <strong>음악이 재생 중입니다...</strong><br/>
+        어떤 곡인지 떠올린 뒤 <strong>‘정답 알려주기’</strong> 버튼을 눌러 확인하세요.
+      `;
+      document.getElementById("rnd-answer-content").classList.add("hidden");
+
+      playRandomCurrentItem();
+    }
+
+    function revealRandomAnswer() {
+      if (!rndCurrentItem) return;
+      const song = SONGS.find(s => s.id === rndCurrentItem.songId);
+      if (!song) return;
+
+      rndAnswerRevealed = true;
+      const ansCard = document.getElementById("rnd-answer-card");
+      ansCard.classList.remove("masked");
+
+      document.getElementById("rnd-answer-placeholder").classList.add("hidden");
+      document.getElementById("rnd-answer-content").classList.remove("hidden");
+
+      document.getElementById("rnd-ans-group").textContent = song.group;
+      document.getElementById("rnd-ans-exact").textContent = `(${song.id}) ${song.exact}`;
+      document.getElementById("rnd-ans-cue").innerHTML = `<strong>0~15초 단서:</strong> ${escapeHtml(song.cue)}`;
+      document.getElementById("rnd-ans-format").innerHTML = `<strong>표기 주의:</strong> ${escapeHtml(song.formatTip)}`;
+      document.getElementById("rnd-reveal-btn").textContent = "정답 확인 완료";
+    }
+
+    document.getElementById("rnd-next-btn").addEventListener("click", triggerNextRandomSong);
+    document.getElementById("rnd-reveal-btn").addEventListener("click", revealRandomAnswer);
+    document.getElementById("rnd-replay-btn").addEventListener("click", playRandomCurrentItem);
+    document.getElementById("rnd-stop-btn").addEventListener("click", stopClip);
+
+    document.getElementById("rnd-copy-btn").addEventListener("click", () => {
+      if (!rndCurrentItem) return;
+      const song = SONGS.find(s => s.id === rndCurrentItem.songId);
+      if (song) {
+        navigator.clipboard?.writeText(song.exact);
+        const btn = document.getElementById("rnd-copy-btn");
+        btn.textContent = "복사됨!";
+        setTimeout(() => { btn.textContent = "표기 양식 복사"; }, 1200);
+      }
+    });
+
+    // ==========================================
+    // QUIZ MODE LOGIC
+    // ==========================================
     function playClip() {
       const currentItem = quizQueue[currentIdx];
       if (!currentItem) return;
@@ -1434,14 +1823,13 @@
         updateReplayCounter();
       }
 
+      playbackContext = "quiz";
       clearInterval(stopTimer);
       audioPlayer.pause();
       audioPlayer.src = currentItem.url;
       audioPlayer.currentTime = 0;
 
-      audioPlayer.play().catch(err => {
-        console.error(err);
-      });
+      audioPlayer.play().catch(err => console.error(err));
 
       stopTimer = setInterval(() => {
         const cur = audioPlayer.currentTime;
@@ -1455,11 +1843,6 @@
           document.getElementById("progress-fill").style.width = "100%";
         }
       }, 50);
-    }
-
-    function stopClip() {
-      clearInterval(stopTimer);
-      audioPlayer.pause();
     }
 
     function updateReplayCounter() {
@@ -1480,7 +1863,6 @@
     document.getElementById("play-btn").addEventListener("click", playClip);
     document.getElementById("stop-btn").addEventListener("click", stopClip);
 
-    // Special symbol insertion buttons
     document.querySelectorAll(".sym-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const input = document.getElementById("answer-input");
@@ -1505,7 +1887,6 @@
       });
     });
 
-    // Quiz Flow
     function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1573,7 +1954,6 @@
       playClip();
     }
 
-    // Normalization & Grading Logic
     function normalizeLoose(str) {
       return str
         .toLowerCase()
@@ -1740,16 +2120,33 @@
       }
     });
 
+    // Global Keyboard Shortcuts
     document.addEventListener("keydown", e => {
-      const quizActive = !document.getElementById("active-quiz-card").classList.contains("hidden");
-      if (!quizActive) return;
+      const tag = document.activeElement?.tagName;
+      const isTyping = tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
 
-      if (e.key === "Enter" && answeredCurrent && !e.isComposing) {
-        e.preventDefault();
-        goNext();
-      } else if (e.altKey && (e.key === "p" || e.key === "P")) {
-        e.preventDefault();
-        playClip();
+      if (activeTabId === "quiz-tab") {
+        const quizActive = !document.getElementById("active-quiz-card").classList.contains("hidden");
+        if (!quizActive) return;
+
+        if (e.key === "Enter" && answeredCurrent && !e.isComposing) {
+          e.preventDefault();
+          goNext();
+        } else if (e.altKey && (e.key === "p" || e.key === "P")) {
+          e.preventDefault();
+          playClip();
+        }
+      } else if (activeTabId === "random-tab" && !isTyping) {
+        if (e.code === "Space") {
+          e.preventDefault();
+          triggerNextRandomSong();
+        } else if (e.key === "Enter" && !e.isComposing) {
+          e.preventDefault();
+          revealRandomAnswer();
+        } else if (e.key === "r" || e.key === "R") {
+          e.preventDefault();
+          playRandomCurrentItem();
+        }
       }
     });
 
@@ -1811,7 +2208,9 @@
       document.getElementById("start-quiz-btn").click();
     });
 
-    // Study Guide Tab Rendering
+    // ==========================================
+    // STUDY GUIDE TAB RENDERING
+    // ==========================================
     let currentStudyFilter = "ALL";
     document.querySelectorAll(".filter-chip").forEach(chip => {
       chip.addEventListener("click", () => {
@@ -1860,6 +2259,7 @@
 
         if (matchedFile) {
           div.querySelector(".preview-btn").addEventListener("click", () => {
+            playbackContext = "study";
             clearInterval(stopTimer);
             audioPlayer.pause();
             audioPlayer.src = matchedFile.url;
