@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>음악사 감상시험 15초 블라인드 퀴즈 & 표기 채점기</title>
+  <title>음악사 감상시험 블라인드 퀴즈 & 표기 채점기</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -264,7 +264,7 @@
 
     .controls-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -284,7 +284,8 @@
       margin-bottom: 6px;
     }
 
-    .control-item select {
+    .control-item select,
+    .duration-number-input {
       width: 100%;
       padding: 8px 10px;
       border-radius: 8px;
@@ -292,6 +293,53 @@
       background: var(--surface);
       font-family: inherit;
       font-size: 0.9rem;
+    }
+
+    .duration-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .duration-number-input {
+      width: 84px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .duration-number-input:disabled {
+      background: #e2e8f0;
+      color: var(--text-subtle);
+      cursor: not-allowed;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .preset-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .checkbox-row {
@@ -347,6 +395,7 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .btn-play {
@@ -401,6 +450,60 @@
       width: 0%;
       background: linear-gradient(90deg, #38bdf8, #3b82f6);
       transition: width 0.08s linear;
+    }
+
+    .player-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #1e293b;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .inline-dur-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .inline-dur-input {
+      width: 62px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .inline-preset-btn {
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inline-preset-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .inline-preset-btn.active {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #ffffff;
     }
 
     .answer-section label {
@@ -656,8 +759,8 @@
 <body>
   <div class="container">
     <header>
-      <h1>음악사 감상시험 15초 블라인드 퀴즈</h1>
-      <p>로컬 MP3 파일 17곡을 불러와 첫 15초 청음 테스트 및 띄어쓰기·쉼표·따옴표 정밀 채점을 진행합니다.</p>
+      <h1>음악사 감상시험 블라인드 퀴즈</h1>
+      <p>로컬 MP3 파일 17곡을 불러와 원하는 재생 시간(초) 설정으로 청음 테스트 및 표기 정밀 채점을 진행합니다.</p>
     </header>
 
     <div class="tabs">
@@ -715,20 +818,36 @@
           </div>
 
           <div class="control-item">
-            <label class="label-title" for="replay-limit-select">문제당 재생 제한</label>
-            <select id="replay-limit-select">
+            <label class="label-title" for="clip-duration-input">재생 시간 제한 (초)</label>
+            <div class="duration-input-row">
+              <input
+                type="number"
+                id="clip-duration-input"
+                class="duration-number-input"
+                min="0.5"
+                max="3600"
+                step="0.5"
+                value="15"
+              />
+              <span style="font-size:0.88rem; font-weight:600; color:var(--text-muted);">초 자동 정지</span>
+            </div>
+            <div class="preset-row" id="setup-preset-row">
+              <button type="button" class="preset-btn" data-sec="5">5초</button>
+              <button type="button" class="preset-btn" data-sec="10">10초</button>
+              <button type="button" class="preset-btn active" data-sec="15">15초</button>
+              <button type="button" class="preset-btn" data-sec="20">20초</button>
+              <button type="button" class="preset-btn" data-sec="30">30초</button>
+              <button type="button" class="preset-btn" data-sec="full">전체</button>
+            </div>
+          </div>
+
+          <div class="control-item">
+            <label class="label-title" for="replay-limit-select">재생 횟수 & 채점 옵션</label>
+            <select id="replay-limit-select" style="margin-bottom:6px;">
               <option value="999">무제한 다시 듣기 (연습용)</option>
               <option value="2">최대 2회 재생 (실전형)</option>
               <option value="1">1회만 재생 (고난도)</option>
             </select>
-          </div>
-
-          <div class="control-item">
-            <label class="label-title">채점 및 재생 옵션</label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="strict-15s-chk" checked />
-              <span>0:00~0:15 구간만 자동 정지</span>
-            </label>
             <label class="checkbox-row">
               <input type="checkbox" id="allow-straight-quote-chk" />
               <span>직선 따옴표(' ')도 정답 인정</span>
@@ -761,6 +880,18 @@
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="player-bottom-bar">
+            <span>진행 중 재생 길이 변경:</span>
+            <div class="inline-dur-controls" id="inline-preset-row">
+              <input type="number" id="inline-duration-input" class="inline-dur-input" min="0.5" max="3600" step="0.5" value="15" />
+              <span>초</span>
+              <button type="button" class="inline-preset-btn" data-sec="5">5s</button>
+              <button type="button" class="inline-preset-btn" data-sec="10">10s</button>
+              <button type="button" class="inline-preset-btn active" data-sec="15">15s</button>
+              <button type="button" class="inline-preset-btn" data-sec="30">30s</button>
+              <button type="button" class="inline-preset-btn" data-sec="full">전체</button>
+            </div>
           </div>
         </div>
 
@@ -857,7 +988,7 @@
     <div id="study-tab" class="hidden">
       <div class="card">
         <div class="card-title">
-          <span>17곡 공식 표기 양식 및 0:00~0:15 청음 단서</span>
+          <span>17곡 공식 표기 양식 및 도입부 청음 단서</span>
         </div>
         <div class="filter-row" id="study-filters">
           <button type="button" class="filter-chip active" data-group="ALL">전체 (17곡)</button>
@@ -1023,6 +1154,9 @@
     let answeredCurrent = false;
     let stopTimer = null;
 
+    // Duration Configuration State (null = full track, number = seconds)
+    let clipDurationSec = 15;
+
     // DOM refs
     const audioPlayer = document.getElementById("audio-player");
     const fileInput = document.getElementById("file-input");
@@ -1030,6 +1164,103 @@
     const loadBadge = document.getElementById("load-badge");
     const mappingPanel = document.getElementById("mapping-panel");
     const mappingGrid = document.getElementById("mapping-grid");
+    const setupDurationInput = document.getElementById("clip-duration-input");
+    const inlineDurationInput = document.getElementById("inline-duration-input");
+
+    function formatDurationLabel(sec) {
+      if (sec === null) return "전체";
+      return Number.isInteger(sec) ? `${sec}초` : `${sec.toFixed(1)}초`;
+    }
+
+    function syncDurationUI() {
+      const isFull = clipDurationSec === null;
+      setupDurationInput.disabled = isFull;
+      inlineDurationInput.disabled = isFull;
+
+      if (!isFull) {
+        setupDurationInput.value = clipDurationSec;
+        inlineDurationInput.value = clipDurationSec;
+      }
+
+      // Highlight matching presets in both setup and inline bars
+      document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
+        const val = btn.dataset.sec;
+        const isMatch = (isFull && val === "full") || (!isFull && parseFloat(val) === clipDurationSec);
+        btn.classList.toggle("active", isMatch);
+      });
+
+      // Update Play Button & Time Display
+      const label = formatDurationLabel(clipDurationSec);
+      document.getElementById("play-btn").textContent = `▶ 처음부터 듣기 (${label})`;
+
+      const effectiveMax = getEffectiveMaxDuration();
+      const cur = audioPlayer.currentTime || 0;
+      document.getElementById("time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
+
+      // Update study guide buttons if rendered
+      document.querySelectorAll(".preview-btn:not(:disabled)").forEach(btn => {
+        btn.textContent = `▶ ${label} 듣기`;
+      });
+    }
+
+    function setClipDuration(val) {
+      if (val === "full" || val === null) {
+        clipDurationSec = null;
+      } else {
+        const parsed = parseFloat(val);
+        if (!isNaN(parsed) && parsed > 0) {
+          clipDurationSec = Math.min(3600, Math.max(0.5, parsed));
+        }
+      }
+      syncDurationUI();
+    }
+
+    function getEffectiveMaxDuration() {
+      const fileDur = audioPlayer.duration && isFinite(audioPlayer.duration) ? audioPlayer.duration : null;
+      if (clipDurationSec === null) {
+        return fileDur !== null ? fileDur : 0;
+      }
+      return fileDur !== null ? Math.min(clipDurationSec, fileDur) : clipDurationSec;
+    }
+
+    setupDurationInput.addEventListener("input", () => {
+      const v = parseFloat(setupDurationInput.value);
+      if (!isNaN(v) && v > 0) {
+        clipDurationSec = Math.min(3600, Math.max(0.5, v));
+        inlineDurationInput.value = clipDurationSec;
+        document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
+          btn.classList.toggle("active", parseFloat(btn.dataset.sec) === clipDurationSec);
+        });
+        document.getElementById("play-btn").textContent = `▶ 처음부터 듣기 (${formatDurationLabel(clipDurationSec)})`;
+      }
+    });
+
+    inlineDurationInput.addEventListener("input", () => {
+      const v = parseFloat(inlineDurationInput.value);
+      if (!isNaN(v) && v > 0) {
+        clipDurationSec = Math.min(3600, Math.max(0.5, v));
+        setupDurationInput.value = clipDurationSec;
+        document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
+          btn.classList.toggle("active", parseFloat(btn.dataset.sec) === clipDurationSec);
+        });
+        document.getElementById("play-btn").textContent = `▶ 처음부터 듣기 (${formatDurationLabel(clipDurationSec)})`;
+        const effectiveMax = getEffectiveMaxDuration();
+        const cur = audioPlayer.currentTime || 0;
+        document.getElementById("time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
+      }
+    });
+
+    document.querySelectorAll("#setup-preset-row .preset-btn, #inline-preset-row .inline-preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setClipDuration(btn.dataset.sec);
+      });
+    });
+
+    audioPlayer.addEventListener("loadedmetadata", () => {
+      const effectiveMax = getEffectiveMaxDuration();
+      const cur = audioPlayer.currentTime || 0;
+      document.getElementById("time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${effectiveMax.toFixed(1)}s`;
+    });
 
     // Tab switching
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1096,14 +1327,12 @@
     }
 
     function handleFiles(fileList) {
-      // Revoke old object URLs
       loadedFiles.forEach(item => URL.revokeObjectURL(item.url));
       loadedFiles = [];
 
       const files = Array.from(fileList).sort((a, b) => a.name.localeCompare(b.name, "ko"));
       const usedIds = new Set();
 
-      // First pass: assign confident matches
       const temp = files.map(f => ({
         file: f,
         url: URL.createObjectURL(f),
@@ -1190,7 +1419,7 @@
       });
     }
 
-    // Audio Playback Engine (0:00 ~ 0:15.0)
+    // Flexible Audio Playback Engine (0:00 ~ clipDurationSec or full track)
     function playClip() {
       const currentItem = quizQueue[currentIdx];
       if (!currentItem) return;
@@ -1210,24 +1439,22 @@
       audioPlayer.src = currentItem.url;
       audioPlayer.currentTime = 0;
 
-      const strict15 = document.getElementById("strict-15s-chk").checked;
-
       audioPlayer.play().catch(err => {
         console.error(err);
       });
 
       stopTimer = setInterval(() => {
         const cur = audioPlayer.currentTime;
-        const maxDur = strict15 ? 15.0 : (audioPlayer.duration || 15.0);
-        const pct = Math.min(100, (cur / maxDur) * 100);
+        const maxDur = getEffectiveMaxDuration();
+        const pct = maxDur > 0 ? Math.min(100, (cur / maxDur) * 100) : 0;
         document.getElementById("progress-fill").style.width = pct + "%";
         document.getElementById("time-display").textContent = `${cur.toFixed(1).padStart(4, "0")}s / ${maxDur.toFixed(1)}s`;
 
-        if ((strict15 && cur >= 15.0) || audioPlayer.ended) {
+        if ((clipDurationSec !== null && cur >= clipDurationSec) || audioPlayer.ended) {
           stopClip();
           document.getElementById("progress-fill").style.width = "100%";
         }
-      }, 60);
+      }, 50);
     }
 
     function stopClip() {
@@ -1318,6 +1545,7 @@
       document.getElementById("summary-card").classList.add("hidden");
       document.getElementById("active-quiz-card").classList.remove("hidden");
 
+      syncDurationUI();
       loadQuestion();
     });
 
@@ -1329,7 +1557,8 @@
       document.getElementById("q-progress").textContent = `문제 ${currentIdx + 1} / ${quizQueue.length}`;
       document.getElementById("q-score").textContent = `현재 점수: ${totalScore}점`;
       document.getElementById("progress-fill").style.width = "0%";
-      document.getElementById("time-display").textContent = "00.0s / 15.0s";
+      const initMax = clipDurationSec !== null ? clipDurationSec : 0;
+      document.getElementById("time-display").textContent = `00.0s / ${initMax.toFixed(1)}s`;
       updateReplayCounter();
 
       const input = document.getElementById("answer-input");
@@ -1341,7 +1570,6 @@
       document.getElementById("next-question-btn").classList.add("hidden");
       document.getElementById("feedback-box").className = "feedback-box";
 
-      // Auto-play first 15s
       playClip();
     }
 
@@ -1359,7 +1587,6 @@
         .replace(/>/g, "&gt;");
     }
 
-    // LCS-based character diff between userStr and targetStr
     function buildCharDiff(userStr, targetStr) {
       const a = Array.from(userStr);
       const b = Array.from(targetStr);
@@ -1418,7 +1645,6 @@
 
       let effectiveInput = rawInput;
       if (allowStraight) {
-        // Convert pairs of straight single quotes to curly quotes
         effectiveInput = effectiveInput.replace(/'([^']*)'/g, "‘$1’");
       }
 
@@ -1442,7 +1668,6 @@
         const normUser = normalizeLoose(rawInput);
         const normTarget = normalizeLoose(song.exact);
 
-        // Check if loose match or strong core token match for the right song
         const composerToken = normalizeLoose(song.exact.split(",")[0]);
         const restTokens = song.exact.split(",").slice(1).map(t => normalizeLoose(t)).filter(Boolean);
         const isPartial =
@@ -1464,7 +1689,6 @@
         } else {
           status = "wrong";
           points = 0;
-          // Check if user typed another song from the 17-song list
           const confusedSong = SONGS.find(s => s.id !== song.id && normalizeLoose(s.exact) === normUser);
           const confusedNote = confusedSong
             ? `<div style="color:#991b1b; font-size:0.88rem; margin-bottom:6px;">※ 입력하신 곡은 <strong>(${confusedSong.id}) ${escapeHtml(confusedSong.exact)}</strong>입니다.</div>`
@@ -1606,6 +1830,8 @@
         ? SONGS
         : SONGS.filter(s => s.group === currentStudyFilter);
 
+      const durLabel = formatDurationLabel(clipDurationSec);
+
       list.forEach(song => {
         const matchedFile = loadedFiles.find(f => f.songId === song.id);
         const div = document.createElement("div");
@@ -1620,7 +1846,7 @@
             <div style="display:flex; gap:6px;">
               <button type="button" class="btn btn-secondary btn-sm copy-btn">표기 복사</button>
               <button type="button" class="btn btn-primary btn-sm preview-btn" ${matchedFile ? "" : "disabled"}>
-                ${matchedFile ? "▶ 15초 듣기" : "음원 미로드"}
+                ${matchedFile ? `▶ ${durLabel} 듣기` : "음원 미로드"}
               </button>
             </div>
           </div>
@@ -1640,10 +1866,10 @@
             audioPlayer.currentTime = 0;
             audioPlayer.play();
             stopTimer = setInterval(() => {
-              if (audioPlayer.currentTime >= 15.0 || audioPlayer.ended) {
+              if ((clipDurationSec !== null && audioPlayer.currentTime >= clipDurationSec) || audioPlayer.ended) {
                 stopClip();
               }
-            }, 80);
+            }, 60);
           });
         }
 
@@ -1651,6 +1877,7 @@
       });
     }
 
+    syncDurationUI();
     renderStudyGuide();
   </script>
 </body>
